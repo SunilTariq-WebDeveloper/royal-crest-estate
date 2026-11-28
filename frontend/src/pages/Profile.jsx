@@ -12,7 +12,7 @@ import {
   CloseOutlined,
   LoadingOutlined,
 } from "@ant-design/icons";
-import { setAuth } from "../redux/slices/authSlice";
+import { setAuth } from "../Redux/slices/authSlice";
 import { successToast, errorToast } from "../messages/toastify";
 import apis from "../../config/apis";
 import { Helmet } from "react-helmet-async";
