@@ -1,8 +1,8 @@
-const apis = [
-    "http://localhost:7500/api/v1/users",
-    "http://localhost:7500/api/v1/properties",
-    "http://localhost:7500/api/v1/contact", 
-    "http://localhost:7500/api/v1/inquiry"
+const SERVER_URL = import.meta.env.VITE_API_URL;
 
-]
-export default apis
+export const API_BASE_URL = `${SERVER_URL}/api/v1`;
+
+export const SERVER_BASE_URL = SERVER_URL;
+
+// Default export for existing imports
+export default API_BASE_URL;

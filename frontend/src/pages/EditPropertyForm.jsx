@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useAdmin } from "../Context/AdminContext.jsx";
 import axios from "axios";
-import apis from "../../config/apis.js";
+import apis, { SERVER_BASE_URL } from "../../config/apis.js";
 import { useAuth } from "../Context/auth.jsx";
 import { useNavigate } from "react-router-dom";
 import { errorToast, successToast } from "../messages/toastify.js";
@@ -132,7 +132,7 @@ const handleImageUpload = async (e) => {
   setUploadingImages(true);
   try {
     const res = await axios.post(
-      "http://localhost:7500/api/v1/upload", // 🟢 Port 7500 se badal kar 7600 kar diya
+      `${API_BASE_URL}/upload`, // 🟢 Port 7500 se badal kar 7600 kar diya
       formDataUpload,
       {
         headers: {
@@ -146,7 +146,7 @@ const handleImageUpload = async (e) => {
       const cleanPath = imgPath.replace(/\\/g, "/");
       return cleanPath.startsWith("http")
         ? cleanPath
-        : `http://localhost:7500/${cleanPath}`;
+        : `${SERVER_BASE_URL}/${cleanPath}`;
     });
 
     setProperty((prev) => ({

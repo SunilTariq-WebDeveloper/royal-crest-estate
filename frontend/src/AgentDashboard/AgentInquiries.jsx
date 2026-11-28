@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 import { useAuth } from "../Context/auth";
+import { API_BASE_URL } from "../../config/apis.js";
 
 const AgentInquiries = () => {
   const [auth] = useAuth();
@@ -21,7 +22,7 @@ const AgentInquiries = () => {
   const fetchInquiries = async () => {
     try {
       setLoading(true);
-      const response = await axios.get("http://localhost:7500/api/v1/inquiry/get-inquiry",
+      const response = await axios.get(`${API_BASE_URL}/inquiry/get-inquiry`,
         {
           headers: {
             Authorization: `Bearer ${auth?.token}`,

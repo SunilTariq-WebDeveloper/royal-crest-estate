@@ -26,7 +26,7 @@ import {
   DollarOutlined,
 } from "@ant-design/icons";
 import axios from "axios";
-import apis from "../../config/apis.js";
+import apis, { API_BASE_URL } from "../../config/apis.js";
 import { errorToast, successToast } from "../messages/toastify.js";
 import ReviewList from "../components/ReviewList.jsx";
 import Footer from "../components/Footer.jsx";
@@ -78,7 +78,7 @@ const SingleProperty = () => {
     const data = { propertyId: property._id, name, email, phone, message };
 
     try {
-      await axios.post("http://localhost:7500/api/v1/inquiry/inquiry", data);
+      await axios.post(`${API_BASE_URL}/inquiry/inquiry`, data);
       successToast("Inquiry Sent Successfully!");
       setName("");
       setEmail("");

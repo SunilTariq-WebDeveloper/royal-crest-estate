@@ -1,16 +1,17 @@
 import React, { useState, useEffect } from "react";
-import { Home, Search, Bell, MessageCircle } from "lucide-react";
+import { Home, Search, MessageCircle } from "lucide-react";
 import { useAdmin } from "../Context/AdminContext.jsx";
 import { useAuth } from "../Context/auth.jsx";
 import axios from "axios";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { API_BASE_URL } from "../../config/apis.js";
 
 const TopBar = () => {
   const [contactCount, setContactCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [auth] = useAuth();
   const navigate = useNavigate();
-  const location = useLocation();
+
   const {
     sidebarOpen,
     setSidebarOpen,
@@ -27,14 +28,11 @@ const TopBar = () => {
     }
 
     try {
-      const response = await axios.get(
-        "http://localhost:7500/api/v1/contact/contacts",
-        {
-          headers: {
-            Authorization: `Bearer ${auth?.token}`,
-          },
+      const response = await axios.get(`${API_BASE_URL}/contact/contacts`, {
+        headers: {
+          Authorization: `Bearer ${auth?.token}`,
         },
-      );
+      });
 
       if (response.data.success) {
         setContactCount(
@@ -51,12 +49,15 @@ const TopBar = () => {
   useEffect(() => {
     fetchContactCount();
     const interval = setInterval(fetchContactCount, 30000);
+
     return () => clearInterval(interval);
   }, [auth?.token]);
 
   const handleContactClick = () => {
-    setActiveTab("ContactMessages"); 
-    navigate("/admin-dashboard", { state: { tab: "ContactMessages" } });
+    setActiveTab("ContactMessages");
+    navigate("/admin-dashboard", {
+      state: { tab: "ContactMessages" },
+    });
   };
 
   const getActiveTabName = () => {
@@ -86,6 +87,7 @@ const TopBar = () => {
           >
             <Home className="w-5 h-5 text-gray-600 dark:text-gray-400" />
           </button>
+
           <h1 className="text-xl font-bold text-gray-900 dark:text-white">
             Admin Dashboard - {getActiveTabName()}
           </h1>
@@ -95,6 +97,7 @@ const TopBar = () => {
           {activeTab === "properties" && (
             <div className="relative hidden md:block">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+
               <input
                 type="text"
                 placeholder="Search properties..."
@@ -108,6 +111,7 @@ const TopBar = () => {
           {activeTab === "users" && (
             <div className="relative hidden md:block">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+
               <input
                 type="text"
                 placeholder="Search users..."
@@ -123,6 +127,7 @@ const TopBar = () => {
             className="relative p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors group"
           >
             <MessageCircle className="w-5 h-5 text-gray-600 dark:text-gray-400 group-hover:text-orange-500 transition-colors" />
+
             {contactCount > 0 && (
               <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] bg-orange-500 text-white text-xs flex items-center justify-center rounded-full px-1 shadow-lg animate-pulse">
                 {contactCount > 99 ? "99+" : contactCount}

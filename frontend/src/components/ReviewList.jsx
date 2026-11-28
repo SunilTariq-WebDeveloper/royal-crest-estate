@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "../Context/auth";
+import { API_BASE_URL } from "../../config/apis";
 
 const ReviewList = ({ propertyId }) => {
   const [reviews, setReviews] = useState([]);
@@ -19,7 +20,7 @@ const ReviewList = ({ propertyId }) => {
     setLoading(true);
     try {
       const res = await axios.get(
-        `http://localhost:7500/api/v1/review/${propertyId}`,
+        `${API_BASE_URL}/review/${propertyId}`,
       );
 
       console.log("API Response:", res.data);

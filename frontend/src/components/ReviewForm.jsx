@@ -4,6 +4,7 @@ import { useAuth } from "../Context/auth.jsx";
 import { errorToast, successToast } from "../messages/toastify.js";
 import { motion, AnimatePresence } from "framer-motion";
 import { Star, Send, User, MessageSquare, AlertCircle } from "lucide-react";
+import { API_BASE_URL } from "../../config/apis.js";
 
 const ReviewForm = ({ propertyId, onReviewAdded }) => {
   const [auth] = useAuth();
@@ -31,8 +32,7 @@ const ReviewForm = ({ propertyId, onReviewAdded }) => {
 
     setLoading(true);
     try {
-      const res = await axios.post(
-        "http://localhost:7500/api/v1/review/create",
+      const res = await axios.post(`${API_BASE_URL}/review/create`,
         { propertyId, rating, comment },
         { headers: { Authorization: `Bearer ${auth.token}` } },
       );

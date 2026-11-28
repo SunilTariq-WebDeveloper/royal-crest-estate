@@ -4,6 +4,7 @@ import { useAgent } from "../Context/AgentContext";
 import { useAuth } from "../Context/auth";
 import axios from "axios";
 import { useNavigate, useLocation } from "react-router-dom";
+import { API_BASE_URL } from "../../config/apis";
 
 const TopBar = () => {
   const [inquiryCount, setInquiryCount] = useState(0);
@@ -27,8 +28,7 @@ const TopBar = () => {
     }
 
     try {
-      const response = await axios.get(
-        "http://localhost:7500/api/v1/inquiry/get-inquiry",
+      const response = await axios.get(`${API_BASE_URL}/inquiry/get-inquiry`,
         {
           headers: {
             Authorization: `Bearer ${auth?.token}`,
@@ -54,8 +54,8 @@ const TopBar = () => {
 
   const handleInquiryClick = () => {
     setActiveTab("Inquiry");
-    navigate("/agent-dashboard", { state: { tab: "Inquiry" } })
-  }
+    navigate("/agent-dashboard", { state: { tab: "Inquiry" } });
+  };
 
   const getActiveTabName = () => {
     switch (activeTab) {

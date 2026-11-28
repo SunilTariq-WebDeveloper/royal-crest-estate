@@ -1,6 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
-import apis from "../../config/apis.js";
+import apis, { API_BASE_URL } from "../../config/apis.js";
 import { useSelector } from "react-redux";
 import {
   HomeOutlined,
@@ -107,7 +107,7 @@ const AddPropertyForm = () => {
 
     setUploadingImages(true);
     try {
-      const res = await axios.post("http://localhost:7500/api/v1/upload", formDataUpload, {
+      const res = await axios.post(`${API_BASE_URL}/upload`, formDataUpload, {
         headers: {
           "Content-Type": "multipart/form-data",
         },
