@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchAllPropertiesAdmin } from "../Redux/Actions/propertyAction.js";
 import axios from "axios";
-import apis from "../../config/apis.js";
+import apis, { API_BASE_URL } from "../../config/apis.js";
 
 const DashboardContext = createContext();
 
@@ -31,7 +31,7 @@ export const DashboardProvider = ({ children, auth }) => {
     const fetchUsers = async () => {
       try {
         setLoadingUsers(true);
-        const { data } = await axios.get(`${apis[0]}/all`, {
+        const { data } = await axios.get(`${API_BASE_URL}/users/all`, {
           headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
         });
         setUsers(data.users);

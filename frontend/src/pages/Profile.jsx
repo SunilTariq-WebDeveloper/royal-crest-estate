@@ -14,7 +14,7 @@ import {
 } from "@ant-design/icons";
 import { setAuth } from "../Redux/Slices/authSlice";
 import { successToast, errorToast } from "../messages/toastify";
-import apis from "../../config/apis";
+import apis, { API_BASE_URL } from "../../config/apis";
 import { Helmet } from "react-helmet-async";
 
 const Profile = () => {
@@ -32,7 +32,7 @@ const Profile = () => {
   const [isEditing, setIsEditing] = useState(false);
   const [loading, setLoading] = useState(false);
   const [imageError, setImageError] = useState(false);
-  const API_URL = apis[0];
+  const API_URL = `${API_BASE_URL}/users`;
   useEffect(() => {
     if (user) {
       console.log("User data from Redux:", user);

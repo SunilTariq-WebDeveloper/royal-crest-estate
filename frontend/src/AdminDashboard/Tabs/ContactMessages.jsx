@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import apis from "../../../config/apis.js";
+import apis, { API_BASE_URL } from "../../../config/apis.js";
 import { Mail, User, Calendar, MessageSquare } from "lucide-react";
 
 const ContactMessages = () => {
@@ -18,7 +18,7 @@ const ContactMessages = () => {
       const authData = JSON.parse(localStorage.getItem("auth"));
       const token = authData?.token;
 
-      const res = await axios.get(`${apis[2]}/contacts`, {
+      const res = await axios.get(`${API_BASE_URL}/contact/contacts`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useAdmin } from "../Context/AdminContext.jsx";
 import axios from "axios";
-import apis, { SERVER_BASE_URL } from "../../config/apis.js";
+import apis, { API_BASE_URL, SERVER_BASE_URL } from "../../config/apis.js";
 import { useAuth } from "../Context/auth.jsx";
 import { useNavigate } from "react-router-dom";
 import { errorToast, successToast } from "../messages/toastify.js";
@@ -89,7 +89,7 @@ const handleCancel = () => {
           console.log("Admin not logged in");
           return;
         }
-        const { data } = await axios.get(`${apis[1]}/${propertyId}`, {
+        const { data } = await axios.get(`${API_BASE_URL}/properties/${propertyId}`, {
           headers: {
             Authorization: `Bearer ${auth?.token}`,
           },
@@ -190,7 +190,7 @@ const handleImageUpload = async (e) => {
         console.log("Admin not logged in");
         return;
       }
-      await axios.put(`${apis[1]}/edit/property/${propertyId}`, property, {
+      await axios.put(`${API_BASE_URL}/properties/edit/property/${propertyId}`, property, {
         headers: {
           Authorization: `Bearer ${auth?.token}`,
         },

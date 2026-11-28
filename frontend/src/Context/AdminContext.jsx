@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchAllPropertiesAdmin } from "../Redux/Actions/propertyAction.js";
 import { useAuth } from "./auth.jsx";
 import axios from "axios";
-import apis from "../../config/apis.js";
+import apis, { API_BASE_URL } from "../../config/apis.js";
 const AdminContext = createContext();
 export const useAdmin = () => {
   const context = useContext(AdminContext);
@@ -33,7 +33,7 @@ export const AdminProvider = ({ children }) => {
     const fetchUsers = async () => {
       try {
         setLoadingUsers(true);
-        const { data } = await axios.get(`${apis[0]}/all`, {
+        const { data } = await axios.get(`${API_BASE_URL}/users/all`, {
           headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
         });
         setUsers(data.users);
@@ -118,7 +118,7 @@ export const AdminProvider = ({ children }) => {
       const fetchUsers = async () => {
         try {
           setLoadingUsers(true);
-          const { data } = await axios.get(`${apis[0]}/all`, {
+          const { data } = await axios.get(`${API_BASE_URL}/users/all`, {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("token")}`,
             },

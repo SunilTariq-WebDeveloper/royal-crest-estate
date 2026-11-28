@@ -14,7 +14,7 @@ const ResetPassword = () => {
   const resetPasswordHandler = async (e) => {
     e.preventDefault();
     try {
-      const { data } = await axios.put(`${apis[0]}/reset-password/${id}`, {
+      const { data } = await axios.put(`${API_BASE_URL}/users/reset-password/${id}`, {
         newPassword: newPassword,
         confirmPassword: confirmPassword,
       });

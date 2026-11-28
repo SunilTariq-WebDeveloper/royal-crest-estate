@@ -3,7 +3,7 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import { Typewriter } from "react-simple-typewriter";
 import axios from "axios";
-import apis from "../../config/apis.js";
+import apis, { API_BASE_URL } from "../../config/apis.js";
 import { useNavigate, Link } from "react-router-dom";
 import {Mail} from "lucide-react";
 
@@ -18,7 +18,7 @@ const ForgetPassword = () => {
 
   const forgetHandler = async (values) => {
     try {
-      const res = await axios.post(`${apis[0]}/otp`, values);
+      const res = await axios.post(`${API_BASE_URL}/users/otp`, values);
       const { error, message, warning } = res.data;
       if (warning) {
         warningToast(warning);

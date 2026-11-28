@@ -1,10 +1,10 @@
 import axios from "axios";
-import apis from "../../../config/apis.js";
+import apis, { API_BASE_URL } from "../../../config/apis.js";
 import { setloading, setError, setProperty, setProperties,removeProperty } from "../Slices/propertySlice.js"
 export const fetchProperty = (id) => async (dispatch) => {
     try {
         dispatch(setloading())
-        const { data } = await axios.get(`${apis[1]}/${id}`);
+        const { data } = await axios.get(`${API_BASE_URL}/properties/${id}`);
         const { total, property, error } = data;
         console.log(property);
         dispatch(setProperty(property))
@@ -19,7 +19,7 @@ export const fetchAllPropertiesAdmin = () => async (dispatch, getState) => {
         const { auth } = getState();
         const token = auth?.token;
 
-        const { data } = await axios.get(`${apis[1]}/admin`, {
+        const { data } = await axios.get(`${API_BASE_URL}/properties/admin`, {
             headers: {
                 Authorization: `Bearer ${token}`
             }
@@ -37,7 +37,7 @@ export const fetchApprovedProperties = () => async (dispatch) => {
     try {
         dispatch(setloading());
 
-        const { data } = await axios.get(`${apis[1]}/all`);
+        const { data } = await axios.get(`${API_BASE_URL}/properties/all`);
 
         dispatch(setProperties(data.properties));
 
@@ -61,7 +61,7 @@ export const fetchAgentProperties = () => async (dispatch, getState) => {
                 Authorization: `Bearer ${token}`
             }
         };
-        const { data } = await axios.get(`${apis[1]}/agent/listings`,
+        const { data } = await axios.get(`${API_BASE_URL}/properties/agent/listings`,
             config
         );
         const properties = data.properties || data.data || data;
@@ -79,7 +79,7 @@ export const deleteProperty = (id) => async (dispatch, getState) => {
 
         const { auth } = getState();
 
-        await axios.delete( `${apis[1]}/${id}`,
+        await axios.delete(`${API_BASE_URL}/properties/${id}`,
             {
                 headers: {
                     Authorization: `Bearer ${auth.token}`
@@ -99,7 +99,7 @@ export const updateProperty = (id, updatedData) => async (dispatch, getState) =>
         const { auth } = getState();
         const token = auth?.token;
 
-        const { data } = await axios.put(`${apis[1]}/${id}`, updatedData, {
+        const { data } = await axios.put(`${API_BASE_URL}/properties/${id}`, updatedData, {
             headers: { Authorization: `Bearer ${token}` }
         });
         dispatch(setProperty(data.property))

@@ -4,7 +4,7 @@ import { Typewriter } from "react-simple-typewriter";
 import { useAuth } from "../Context/auth.jsx";
 import { errorToast, successToast, warningToast } from "../messages/toastify";
 import axios from "axios";
-import apis from "../../config/apis";
+import apis, { API_BASE_URL } from "../../config/apis";
 import { useDispatch } from "react-redux";
 import { setAuth } from "../Redux/Slices/authSlice.js";
 import { Eye, EyeOff } from "lucide-react";
@@ -38,7 +38,7 @@ const [showPassword, setShowPassword] = useState(false);
     e.preventDefault();
 
     try {
-      const { data } = await axios.post(`${apis[0]}/login`, user);
+      const { data } = await axios.post(`${API_BASE_URL}/users/login`, user);
 
       console.log("LOGIN RESPONSE:", data);
 

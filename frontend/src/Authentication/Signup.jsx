@@ -9,7 +9,7 @@ import {
   errorToast,
   successToast,
 } from "../messages/toastify.js";
-import apis from "../../config/apis.js";
+import apis, { API_BASE_URL } from "../../config/apis.js";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 
@@ -22,7 +22,7 @@ const SignupForm = () => {
     try {
       setLoading(true);
 
-      const { data } = await axios.post(`${apis[0]}/pre-signup`, values);
+      const { data } = await axios.post(`${API_BASE_URL}/users/pre-signup`, values);
 
       const { warning, error, message } = data;
 

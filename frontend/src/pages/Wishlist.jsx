@@ -14,7 +14,7 @@ import {
   Home,
   HeartOff,
 } from "lucide-react";
-import apis from "../../config/apis.js";
+import apis, { API_BASE_URL } from "../../config/apis.js";
 import axios from "axios";
 import { successToast, warningToast } from "../messages/toastify.js";
 import { useAuth } from "../Context/auth.jsx";
@@ -38,7 +38,7 @@ const Wishlist = () => {
 
     try {
       setLoading(true);
-      const res = await axios.get(`${apis[0]}/get-wishlist`, {
+      const res = await axios.get(`${API_BASE_URL}/users/get-wishlist`, {
         headers: { Authorization: `Bearer ${authData.token}` },
       });
       setWishlistProperties(res.data.wishlist);
@@ -56,7 +56,7 @@ const Wishlist = () => {
 
     try {
       await axios.post(
-        `${apis[0]}/remove`,
+        `${API_BASE_URL}/users/remove`,
         { propertyId },
         { headers: { Authorization: `Bearer ${authData.token}` } },
       );

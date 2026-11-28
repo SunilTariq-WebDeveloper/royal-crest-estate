@@ -18,7 +18,7 @@ import {
   Search,
   MoreVertical,
 } from "lucide-react";
-import apis from "../../../config/apis.js";
+import apis, { API_BASE_URL } from "../../../config/apis.js";
 import axios from "axios";
 import { successToast, errorToast } from "../../messages/toastify.js";
 import { useNavigate } from "react-router-dom";
@@ -97,7 +97,7 @@ const PropertiesTab = () => {
       }
 
       await axios.put(
-        `${apis[1]}/reject-property/${id}`,
+        `${API_BASE_URL}/properties/reject-property/${id}`,
         {},
         {
           headers: {
@@ -121,7 +121,7 @@ const PropertiesTab = () => {
       }
 
       await axios.put(
-        `${apis[1]}/approve-property/${id}`,
+        `${API_BASE_URL}/properties/approve-property/${id}`,
         {},
         {
           headers: {

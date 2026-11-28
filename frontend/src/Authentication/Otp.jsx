@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Typewriter } from "react-simple-typewriter";
 import axios from "axios";
-import apis from "../../config/apis.js";
+import apis, { API_BASE_URL } from "../../config/apis.js";
 
 import { errorToast, successToast } from "../messages/toastify.js";
 import { useNavigate } from "react-router-dom";
@@ -20,7 +20,7 @@ const OTP = () => {
     e.preventDefault();
 
     try {
-      const res = await axios.post(`${apis[0]}/decode-otp`, userOTP);
+      const res = await axios.post(`${API_BASE_URL}/users/decode-otp`, userOTP);
       console.log(res);
       const { error, success, id } = res.data;
       if (error) {

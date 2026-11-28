@@ -170,7 +170,7 @@ const AddPropertyForm = () => {
         sqft: Number(formData.sqft) || 0,
       };
 
-      const res = await axios.post(apis[1], payload, {
+      const res = await axios.post(`${API_BASE_URL}/properties`, payload, {
         headers: {
           Authorization: `Bearer ${token}`,
         },

@@ -4,7 +4,7 @@ import { FiSearch, FiFilter, FiMoreVertical } from "react-icons/fi";
 import { MdOutlineAdminPanelSettings, MdOutlinePerson } from "react-icons/md";
 import { Trash2, UserLock, ChevronLeft, ChevronRight } from "lucide-react";
 import { useAuth } from "../../Context/auth.jsx";
-import apis from "../../../config/apis.js";
+import apis, { API_BASE_URL } from "../../../config/apis.js";
 import { errorToast } from "../../messages/toastify.js";
 import { Menu, MenuItem } from "@mui/material"; 
 
@@ -34,7 +34,7 @@ const Users = () => {
   const handleRoleChange = async (newRole) => {
     try {
       await axios.patch(
-        `${apis[0]}/${selectedUser}/role`,
+        `${API_BASE_URL}/users/${selectedUser}/role`,
         { role: newRole },
         {
           headers: { Authorization: `Bearer ${auth?.token}` },
@@ -50,7 +50,7 @@ const Users = () => {
   // Fetch users
   const getUsers = async () => {
     try {
-      const { data } = await axios.get(`${apis[0]}/all`);
+      const { data } = await axios.get(`${API_BASE_URL}/users/all`);
       const { users } = data;
       setUsers(users);
       setLoading(false);
@@ -68,7 +68,7 @@ const Users = () => {
   const deleteUser = async (id) => {
     if (window.confirm("Are you sure you want to delete this user?")) {
       try {
-        await axios.delete(`${apis[0]}/${id}`);
+        await axios.delete(`${API_BASE_URL}/users/${id}`);
         getUsers();
       } catch (err) {
         errorToast(err);

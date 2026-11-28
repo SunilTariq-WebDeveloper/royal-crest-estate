@@ -24,7 +24,7 @@ import {
 } from "@ant-design/icons";
 import { motion } from "framer-motion";
 import axios from "axios";
-import apis from "../../config/apis";
+import apis, { API_BASE_URL } from "../../config/apis";
 import { errorToast, successToast, warningToast } from "../messages/toastify";
 
 const ContactPage = () => {
@@ -180,7 +180,7 @@ const ContactPage = () => {
 
     setLoading(true);
     try {
-      const res = await axios.post(`${apis[2]}/contact`, formData);
+      const res = await axios.post(`${API_BASE_URL}/contact/contact`, formData);
       if (res.data.success) {
         successToast("Message sent successfully! We'll get back to you soon.");
         setFormData({

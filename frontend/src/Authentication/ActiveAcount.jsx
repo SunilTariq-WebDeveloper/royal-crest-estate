@@ -4,7 +4,7 @@ import { useState } from "react";
 import { errorToast, successToast } from "../messages/toastify.js";
 import Loader from "../components/Loader.jsx";
 import { useNavigate, useParams } from "react-router-dom";
-import apis from "../../config/apis.js";
+import apis, { API_BASE_URL } from "../../config/apis.js";
 import axios from "axios";
 const ActivateAccount = () => {
   const navigate = useNavigate()
@@ -19,7 +19,7 @@ const ActivateAccount = () => {
   const createAccount = async () => {
     try {
       setLoader(true);
-      const { data } = await axios.post(`${apis[0]}/signup`, { token });
+      const { data } = await axios.post(`${API_BASE_URL}/users/signup`, { token });
       const { error, success } = data;
       setLoader(false);
       if (error) {

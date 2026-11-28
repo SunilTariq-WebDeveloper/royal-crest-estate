@@ -31,7 +31,7 @@ import {
   Clock,
   Mic,
 } from "lucide-react";
-import apis from "../../config/apis.js";
+import apis, { API_BASE_URL } from "../../config/apis.js";
 import axios from "axios";
 import { successToast, warningToast } from "../messages/toastify.js";
 import { LazyLoadImage } from "react-lazy-load-image-component";
@@ -84,7 +84,7 @@ const PropertyListing = () => {
       if (!authData) return;
 
       try {
-        const res = await axios.get(`${apis[0]}/get-wishlist`, {
+        const res = await axios.get(`${API_BASE_URL}/users/get-wishlist`, {
           headers: { Authorization: `Bearer ${authData.token}` },
         });
         setFavorites(res.data.wishlist.map((item) => item._id));
@@ -213,7 +213,7 @@ const PropertyListing = () => {
 
     try {
       const res = await axios.post(
-        `${apis[0]}/add`,
+        `${API_BASE_URL}/users/add`,
         { propertyId },
         { headers: { Authorization: `Bearer ${token}` } },
       );
@@ -235,7 +235,7 @@ const PropertyListing = () => {
 
     try {
       await axios.post(
-        `${apis[0]}/remove`,
+        `${API_BASE_URL}/users/remove`,
         { propertyId },
         { headers: { Authorization: `Bearer ${authData.token}` } },
       );
